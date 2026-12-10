@@ -1,7 +1,7 @@
 # 06-tarea1 · Inventario de una librería con slices y maps
 
-**Estudiante:** Kevin Steven Chávez Reyes
-**Materia:** Programación Orientada a Objetos
+**Estudiante:** Kevin Steven Chávez Reyes  
+**Materia:** Programación Orientada a Objetos  
 **Docente:** David Hernán Guevara Guevara
 
 Programa en Go que gestiona el inventario de una librería ficticia: usa un **slice** para la lista de títulos y un **map** para el stock de cada título.

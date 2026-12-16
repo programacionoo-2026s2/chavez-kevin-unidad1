@@ -1,5 +1,11 @@
 # Bitácora de aprendizaje · Unidad 1
 
+## 2026-12-15 · 07-taller1 (structs, copia y puntero)
+
+- **Qué aprendí:** a definir structs (`Autor` y `Libro`) y a crear valores de dos formas: con nombres de campo, donde puedo omitir campos y quedan en su valor cero, y de forma posicional, donde tengo que dar todos en orden. También que `%+v` imprime el struct con el nombre de cada campo.
+- **Lo más importante:** cuando paso un struct a una función, Go le da una copia. Por eso `aplicarDescuentoCopia(l2, 20)` no cambió el precio (siguió en 25), y `aplicarDescuento(&l2, 20)`, que recibe un puntero, sí lo bajó a 20.
+- **Error que provoqué:** al quitar el `&`, Go no compiló y dijo `cannot use l2 (variable of struct type Libro) as *Libro value in argument to aplicarDescuento`. El compilador no deja mandar un `Libro` donde se espera un `*Libro`.
+
 ## 2026-12-10 · 04-taller2 (calculadora de línea de comandos)
 
 - **Qué aprendí:** a usar `switch` con declaración corta (`switch op := os.Args[2]; op {`) y un `case` con dos valores (`case "x", "*":`). También que los mensajes de error van a stderr con `fmt.Fprintln(os.Stderr, ...)` y que el código de salida con `os.Exit` le dice a la terminal si el programa salió bien (0) o no.

@@ -1,0 +1,121 @@
+@startuml
+' Grupo: G2
+' Autores: Yepez Bohorquez Evelyn Domenica, Pin Enderica Evelyn Stefania, Serna Cevallos Jerry Alberto, Castillo Zambrano Johan Alessandro, Chavez Reyes Kevin Steven, Caguana Baque Omar Abel
+' Sistema: VET-NEXUS - Inventario seguro
+title Diagrama de clases - VET-NEXUS G2 Inventario seguro
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class Articulo {
+  + SKU: string
+  + Nombre: string
+  + Crear(sku: string, nombre: string): error
+  + Obtener(sku: string): Articulo
+}
+
+class Lote {
+  + ID: string
+  + SiteID: string
+  + Unidades: int
+  + FechaIngreso: time.Time
+  + FechaCaducidad: time.Time
+  + Vigente(hoy: time.Time): bool
+  + Disponible(reservado: int): int
+}
+
+class Reserva {
+  + ID: string
+  + OperationID: string
+  + CitaID: string
+  + Cantidad: int
+  + Reservar(lote: Lote, cantidad: int): error
+  + Cancelar(): error
+  + Consumir(operationID: string): error
+}
+
+class Movimiento {
+  + ID: string
+  + OperationID: string
+  + Tipo: TipoMovimiento
+  + Cantidad: int
+  + Fecha: time.Time
+  + Estado: EstadoOperacion
+  + AnexarEntrada(cantidad: int): error
+  + AnexarSalida(cantidad: int): error
+  + AnexarMerma(cantidad: int): error
+}
+
+class Outbox {
+  + SiteID: string
+  + Pendientes(): EventoOutbox[]
+  + EfectosDe(operationID: string): Movimiento[]
+}
+
+class EventoOutbox {
+  + EventID: string
+  + Tipo: string
+  + PayloadHash: string
+  + Version: int
+  + OccurredAt: time.Time
+  + Estado: EstadoOperacion
+}
+
+interface LotPolicy {
+  + ChooseLot(lotes: Lote[], cantidad: int): Lote
+}
+
+class PoliticaFIFO {
+  + ChooseLot(lotes: Lote[], cantidad: int): Lote
+}
+
+class PoliticaFEFO {
+  + ChooseLot(lotes: Lote[], cantidad: int): Lote
+}
+
+enum EstadoOperacion <<enumeration>> {
+  PENDIENTE
+  CONFIRMADA
+  CONFLICTO
+}
+
+enum TipoMovimiento <<enumeration>> {
+  ENTRADA
+  SALIDA
+  MERMA
+}
+
+Articulo "1" -- "0..*" Lote : agrupa
+Lote "1" -- "0..*" Reserva : respalda
+Lote "1" -- "0..*" Movimiento : registra
+Reserva "0..1" -- "0..*" Movimiento : origina
+Outbox "1" *-- "0..*" EventoOutbox : contiene
+
+Movimiento ..> TipoMovimiento : Tipo
+Movimiento ..> EstadoOperacion : Estado
+EventoOutbox ..> EstadoOperacion : Estado
+
+PoliticaFIFO ..|> LotPolicy
+PoliticaFEFO ..|> LotPolicy
+LotPolicy ..> Lote : elige
+Outbox ..> Movimiento : consulta efectos
+
+' Justificacion 1 (composicion): Outbox *-- EventoOutbox es composicion y no asociacion porque
+' Outbox guarda sus eventos en el slice Eventos []EventoOutbox. Cada EventoOutbox pertenece a una
+' sola Outbox (la de su sede) y no existe fuera de ella: si se elimina la Outbox, sus eventos
+' pendientes se eliminan con ella. En cambio, un Lote no es parte de un Articulo: ambos existen
+' por separado y solo se enlazan por el SKU, por eso esa relacion es una asociacion simple.
+
+' Justificacion 2 (multiplicidad): entre Reserva y Movimiento se usa "0..1" del lado de Reserva
+' porque el campo ReservaID de Movimiento es opcional: una ENTRADA o una MERMA no nacen de una
+' reserva, mientras que una SALIDA por consumo si viene de una. Del lado de Movimiento se usa
+' "0..*" porque una reserva puede no haberse consumido aun (cero movimientos) o generar varios.
+
+' Justificacion 3 (ID ajeno): Lote no muestra el atributo SKU ni Movimiento muestra LoteID o
+' ReservaID porque esos campos solo guardan el identificador de otra clase. Dibujarlos como
+' atributo y ademas como linea repetiria la misma informacion; por eso se representan solo con
+' las relaciones Articulo-Lote, Lote-Movimiento y Reserva-Movimiento. La excepcion es CitaID en
+' Reserva: la cita pertenece al modulo G1 y no hay clase Cita en este diagrama, asi que se deja
+' como atributo string.
+
+@enduml

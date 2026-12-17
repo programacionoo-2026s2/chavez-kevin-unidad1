@@ -27,5 +27,6 @@ Repositorio con los talleres y tareas de la Unidad 1. Cada carpeta empieza con e
 | [07-club](07-club/) | Tarea de la semana 7: registro del club "Gophers UIDE" con structs, slice y map |
 | [07-tarea1](07-tarea1/) | Tarea 1 de la clase 7: socios de un club con structs, punteros, recorridos con `range` y map de structs |
 | [08-tarea1](08-tarea1/) | Tarea 1 de la clase 8: diagrama de clases en PlantUML del módulo G2 · Inventario seguro de VET-NEXUS |
+| [08-autonomo](08-autonomo/) | Trabajo autónomo de la semana 8: préstamos de libros con métodos, receptores por valor y por puntero, y errores centinela |
 
 La bitácora de aprendizaje está en [BITACORA.md](BITACORA.md).

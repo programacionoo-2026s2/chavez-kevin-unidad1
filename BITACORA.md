@@ -1,5 +1,11 @@
 # Bitácora de aprendizaje · Unidad 1
 
+## 2026-12-17 · 08-autonomo (biblioteca con métodos y receptores)
+
+- **Qué aprendí:** a pasar las operaciones de un diagrama de clases a métodos de Go y a elegir el receptor. Los que cambian datos (`Prestar`, `Devolver`, `Agregar`) van con puntero; los que solo leen (`String`, `Disponibles`) van por valor.
+- **Lo más importante:** `Buscar` tiene que recorrer con índice y devolver `&b.Libros[i]`. Si devolviera la dirección de la variable del `range`, prestaría una copia y la biblioteca no se enteraría.
+- **Errores centinela:** con `errors.Is(err, ErrNoEncontrado)` compruebo qué error salió, en vez de comparar el texto del mensaje.
+
 ## 2026-12-17 · 07-tarea1 (socios con structs, punteros y map)
 
 - **Qué aprendí:** que una función que recibe `Socio` trabaja con una copia y una que recibe `*Socio` cambia el original, y que en `for _, s := range` la variable `s` también es una copia, así que para modificar el slice hay que usar `socios[i]`.

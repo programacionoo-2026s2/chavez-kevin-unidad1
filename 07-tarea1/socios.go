@@ -44,4 +44,19 @@ func main() {
 		socios[i].Cuota += 2.00
 	}
 	fmt.Printf("cuota de Mateo: %.2f\n", socios[1].Cuota)
+
+	porID := make(map[int]Socio)
+	for _, s := range socios {
+		porID[s.ID] = s
+	}
+
+	m := porID[2]
+	m.Activo = false
+	porID[2] = m
+	fmt.Println("socio 2 activo:", porID[2].Activo)
+
+	fmt.Println(porID[3].Dir.Ciudad, porID[3].Dir.Sector)
+
+	var vacio Socio
+	fmt.Printf("%+v\n", vacio)
 }

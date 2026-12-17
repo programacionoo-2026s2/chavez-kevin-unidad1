@@ -1,5 +1,11 @@
 # Bitácora de aprendizaje · Unidad 1
 
+## 2026-12-16 · 08-tarea1 (diagrama de clases G2 en PlantUML)
+
+- **Qué aprendí:** a pasar el diseño de Go a un diagrama de clases UML. Cada struct es una clase, cada interfaz de Go es un `interface` y los tipos con valores fijos (`EstadoOperacion` y `TipoMovimiento`) son enumeraciones. Los campos que guardan el ID de otro struct (`SKU` en `Lote`, `LoteID` y `ReservaID` en `Movimiento`) no van como atributo, sino como una relación con multiplicidad en los dos extremos.
+- **Lo más importante:** Go no tiene herencia, así que no se usa la flecha `--|>`. Una interfaz se cumple con solo tener sus métodos, y eso se dibuja como realización (`..|>`): `PoliticaFIFO` y `PoliticaFEFO` cumplen `LotPolicy` con `ChooseLot`. Y el slice `Eventos []EventoOutbox` es una composición (`*--`), porque los eventos son parte de la `Outbox` y no existen sin ella.
+- **Decisión que tomamos:** `CitaID` en `Reserva` se quedó como atributo y no como relación, porque la cita es del módulo G1 y no hay clase `Cita` en nuestro diagrama. La relación `Reserva`–`Movimiento` lleva `0..1` porque una entrada o una merma no vienen de ninguna reserva.
+
 ## 2026-12-15 · 07-taller1 (structs, copia y puntero)
 
 - **Qué aprendí:** a definir structs (`Autor` y `Libro`) y a crear valores de dos formas: con nombres de campo, donde puedo omitir campos y quedan en su valor cero, y de forma posicional, donde tengo que dar todos en orden. También que `%+v` imprime el struct con el nombre de cada campo.

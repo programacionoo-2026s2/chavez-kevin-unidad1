@@ -1,6 +1,6 @@
 # chavez-kevin-unidad1
 
-**Estudiante:** Kevin Steven Chávez Reyes  
+**Estudiante:** Kevin Steven Chávez Reyes
 **Materia:** IFT 365 Programación Orientada a Objetos · Unidad 1 (Go)
 
 Repositorio con los talleres y tareas de la Unidad 1. Cada carpeta empieza con el número de la clase y tiene su propio `go.mod`, el código y su documentación.
@@ -23,5 +23,6 @@ Repositorio con los talleres y tareas de la Unidad 1. Cada carpeta empieza con e
 | [06-taller1](06-taller1/) | Taller 1 de la clase 6: cálculo de precios |
 | [06-tarea1](06-tarea1/) | Tarea de la semana 6: inventario de una librería con slices y maps |
 | [07-taller1](07-taller1/) | Taller 1 de la clase 7: structs `Libro` y `Autor`, copia por valor vs. puntero y struct anidado |
+| [08-tarea1](08-tarea1/) | Tarea 1 de la clase 8: diagrama de clases en PlantUML del módulo G2 · Inventario seguro de VET-NEXUS |
 
 La bitácora de aprendizaje está en [BITACORA.md](BITACORA.md).

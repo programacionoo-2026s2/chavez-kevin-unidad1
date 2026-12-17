@@ -1,4 +1,4 @@
-# 06-tarea1 · Inventario de una librería con slices y maps
+# 06-inventario · Inventario de una librería con slices y maps
 
 **Estudiante:** Kevin Steven Chávez Reyes  
 **Materia:** Programación Orientada a Objetos  
@@ -9,7 +9,7 @@ Programa en Go que gestiona el inventario de una librería ficticia: usa un **sl
 ## Cómo ejecutarlo
 
 ```bash
-cd 06-tarea1
+cd 06-inventario
 go run .
 ```
 

@@ -1,5 +1,4 @@
-@startuml
-' Grupo: G2
+  @startuml yepez-pin-serna-castillo-chavez-caguana-G2
 ' Autores: Yepez Bohorquez Evelyn Domenica, Pin Enderica Evelyn Stefania, Serna Cevallos Jerry Alberto, Castillo Zambrano Johan Alessandro, Chavez Reyes Kevin Steven, Caguana Baque Omar Abel
 ' Sistema: VET-NEXUS - Inventario seguro
 title Diagrama de clases - VET-NEXUS G2 Inventario seguro

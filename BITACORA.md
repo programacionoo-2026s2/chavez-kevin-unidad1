@@ -1,5 +1,11 @@
 # Bitácora de aprendizaje · Unidad 1
 
+## 2026-12-17 · 07-tarea1 (socios con structs, punteros y map)
+
+- **Qué aprendí:** que una función que recibe `Socio` trabaja con una copia y una que recibe `*Socio` cambia el original, y que en `for _, s := range` la variable `s` también es una copia, así que para modificar el slice hay que usar `socios[i]`.
+- **Error que provoqué:** `porID[2].Activo = false` no compila (`cannot assign to struct field porID[2].Activo in map`). Para cambiar un struct dentro de un map hay que sacarlo, cambiarlo y volver a guardarlo.
+- **Cambio en el repo:** el club "Gophers UIDE" estaba en `07-tarea1`; lo moví a `07-club` con `git mv` para dejar esta carpeta con los tres archivos que pide la tarea.
+
 ## 2026-12-17 · 06-tarea1 (ventas por categoría con un map de slices)
 
 - **Qué aprendí:** a agrupar datos con `map[string][]float64`. `ventas[c] = append(ventas[c], montos[i])` funciona aunque la categoría no exista, porque el map devuelve un slice `nil` y `append` crea uno nuevo.

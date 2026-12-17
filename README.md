@@ -24,7 +24,8 @@ Repositorio con los talleres y tareas de la Unidad 1. Cada carpeta empieza con e
 | [06-inventario](06-inventario/) | Tarea de la semana 6: inventario de una librería con slices y maps |
 | [06-tarea1](06-tarea1/) | Tarea 1 de la clase 6: ventas por categoría con un map de slices, totales, alias y `delete` |
 | [07-taller1](07-taller1/) | Taller 1 de la clase 7: structs `Libro` y `Autor`, copia por valor vs. puntero y struct anidado |
-| [07-tarea1](07-tarea1/) | Tarea 1 de la clase 7: registro del club "Gophers UIDE" con structs, slice y map, y su diagrama de clases |
+| [07-club](07-club/) | Tarea de la semana 7: registro del club "Gophers UIDE" con structs, slice y map |
+| [07-tarea1](07-tarea1/) | Tarea 1 de la clase 7: socios de un club con structs, punteros, recorridos con `range` y map de structs |
 | [08-tarea1](08-tarea1/) | Tarea 1 de la clase 8: diagrama de clases en PlantUML del módulo G2 · Inventario seguro de VET-NEXUS |
 
 La bitácora de aprendizaje está en [BITACORA.md](BITACORA.md).

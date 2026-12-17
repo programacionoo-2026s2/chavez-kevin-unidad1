@@ -1,5 +1,11 @@
 # Bitácora de aprendizaje · Unidad 1
 
+## 2026-12-17 · 06-tarea1 (ventas por categoría con un map de slices)
+
+- **Qué aprendí:** a agrupar datos con `map[string][]float64`. `ventas[c] = append(ventas[c], montos[i])` funciona aunque la categoría no exista, porque el map devuelve un slice `nil` y `append` crea uno nuevo.
+- **Lo más importante:** el orden de un map es aleatorio, por eso ordené las claves con `sort.Strings` antes de imprimir. Y `recargar` cambió `ventas["Aseo"]` sin devolver nada, porque el slice que recibe apunta al mismo arreglo que el del map.
+- **Cambio en el repo:** el inventario de la librería estaba en `06-tarea1`; lo moví a `06-inventario` con `git mv` para dejar esta carpeta con los tres archivos que pide la tarea.
+
 ## 2026-12-16 · 08-tarea1 (diagrama de clases G2 en PlantUML)
 
 - **Qué aprendí:** a pasar el diseño de Go a un diagrama de clases UML. Cada struct es una clase, cada interfaz de Go es un `interface` y los tipos con valores fijos (`EstadoOperacion` y `TipoMovimiento`) son enumeraciones. Los campos que guardan el ID de otro struct (`SKU` en `Lote`, `LoteID` y `ReservaID` en `Movimiento`) no van como atributo, sino como una relación con multiplicidad en los dos extremos.
@@ -18,7 +24,7 @@
 - **Error que tuve:** al probar con `go run . 5 +`, `echo $LASTEXITCODE` me mostró `1` y no `2`. Era porque PowerShell ve el código de salida de `go`, no el de mi programa. Compilando con `go build -o calc.exe .` y ejecutando `.\calc.exe` ya salió el `2` correcto.
 - **Algo que me sorprendió:** sin la comprobación de `b == 0`, Go no se cae al dividir entre cero con `float64`, sino que imprime `+Inf`. Por eso hay que revisar antes de dividir. Y en PowerShell el `*` sin comillas sí llega al programa, pero en Git Bash se reemplaza por los nombres de los archivos.
 
-## 2026-12-09 · 06-tarea1 (inventario con slices y maps)
+## 2026-12-09 · 06-inventario (inventario con slices y maps)
 
 - **Qué aprendí:** cuando un slice llena su capacidad, `append` crea un arreglo nuevo más grande (pasó de cap 4 a cap 8), y la forma comma-ok (`v, ok := m[k]`) sirve para saber si una clave existe en un map.
 - **Algo que me sorprendió:** `titulos[:2]` no copia los datos, comparte el mismo arreglo, así que cambiar uno cambia el otro. Para tener una copia independiente hay que usar `make` y `copy`.

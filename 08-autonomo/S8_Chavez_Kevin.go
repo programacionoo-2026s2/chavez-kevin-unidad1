@@ -73,4 +73,21 @@ func main() {
 	for _, l := range b.Libros {
 		fmt.Println(l)
 	}
+
+	atlas, err := b.Buscar("Atlas del mar")
+	if err != nil {
+		fmt.Println("error:", err)
+		return
+	}
+	fmt.Println(atlas.Prestar())
+	fmt.Println(atlas.Prestar())
+	fmt.Println("disponibles:", len(b.Disponibles()))
+
+	if _, err := b.Buscar("Mapas"); errors.Is(err, ErrNoEncontrado) {
+		fmt.Println("error:", err)
+	}
+
+	atlas.Devolver()
+	fmt.Println(b.Libros[0])
+	fmt.Println("disponibles:", len(b.Disponibles()))
 }
